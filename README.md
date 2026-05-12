@@ -1,4 +1,4 @@
-# 🩺 Digital Stethoscope — Acoustic AI for Urban Water Conservation
+# Digital Stethoscope — Acoustic AI for Urban Water Conservation
 
 > **IoT + ML system that listens to water pipes and detects leaks in real time using acoustic signal analysis.**
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 📖 Overview
+## Overview
 
 The Digital Stethoscope is a full-stack IoT platform that uses acoustic signal processing and machine learning to detect water pipe leaks before they become catastrophic. ESP32 microcontrollers act as "stethoscopes" — clamped to pipes, they sample acoustic vibrations at 4 kHz, extract FFT features, and stream readings to a cloud backend that runs ML inference in real time.
 
@@ -28,7 +28,7 @@ The Digital Stethoscope is a full-stack IoT platform that uses acoustic signal p
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -72,7 +72,7 @@ The Digital Stethoscope is a full-stack IoT platform that uses acoustic signal p
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 .
@@ -135,7 +135,7 @@ The Digital Stethoscope is a full-stack IoT platform that uses acoustic signal p
 
 ---
 
-## 🤖 ML Pipeline
+## ML Pipeline
 
 The LightGBM model classifies pipe acoustic signals into 4 classes:
 
@@ -167,7 +167,7 @@ When the ML service is unavailable, the backend uses a rule-based fallback:
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -241,7 +241,7 @@ python database/seed_data.py \
 
 ---
 
-## 🔌 ESP32 Firmware
+## ESP32 Firmware
 
 Edit the configuration block in `firmware/esp32_stethoscope/esp32_stethoscope.ino`:
 
@@ -264,7 +264,7 @@ The firmware samples 512 ADC values at 4 kHz every 60 seconds, computes FFT feat
 
 ---
 
-## 🔒 Security
+## Security
 
 - **Authentication**: Clerk JWT for web users; HMAC-hashed API key for ESP32 devices
 - **No secrets in code**: All credentials via environment variables (see `.gitignore`)
@@ -275,7 +275,7 @@ The firmware samples 512 ADC values at 4 kHz every 60 seconds, computes FFT feat
 
 ---
 
-## 📡 API Reference
+## API Reference
 
 ### Backend (`:4000`)
 
@@ -300,7 +300,7 @@ The firmware samples 512 ADC values at 4 kHz every 60 seconds, computes FFT feat
 
 ---
 
-## 🛠️ Backend Architecture Highlights
+## Backend Architecture Highlights
 
 ### Circuit Breaker
 Protects the backend from ML service failures. Opens after 3 consecutive failures, waits 30 seconds, then tests recovery with a half-open state.
@@ -316,7 +316,7 @@ Custom error classes (`ValidationError`, `MLServiceError`, `DatabaseError`, `Not
 
 ---
 
-## 🌐 Internationalisation
+## Internationalisation
 
 The frontend supports 5 languages:
 
@@ -330,7 +330,7 @@ The frontend supports 5 languages:
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 Key tables in Supabase PostgreSQL:
 
@@ -346,7 +346,7 @@ Views: `zone_summary`, `pipe_latest_reading`
 
 ---
 
-## 📊 Dataset
+## Dataset
 
 Training data in `data/`:
 
@@ -360,7 +360,7 @@ Labels: `0` = Normal, `1` = Pre-Leak, `2` = Minor Leak, `3` = Major Leak
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/your-feature`
@@ -375,13 +375,13 @@ Please ensure:
 
 ---
 
-## 📄 License
+## License
 
 MIT — see [LICENSE](LICENSE) for details.
 
 ---
 
-## 👥 Team
+## Team
 
 Built for the **Unisys Innovation Program 2026** — Digital Stethoscope track.
 
