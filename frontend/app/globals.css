@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --bg-primary:    255 255 255;
+    --bg-secondary:  249 250 251;
+    --bg-tertiary:   243 244 246;
+    --border:        229 231 235;
+    --border-subtle: 243 244 246;
+    --text-primary:  17 24 39;
+    --text-secondary:75 85 99;
+    --text-muted:    156 163 175;
+    --card-bg:       255 255 255;
+    --card-shadow:   0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.07);
+    --input-bg:      255 255 255;
+    --sidebar-bg:    255 255 255;
+    --header-bg:     255 255 255;
+  }
+
+  .dark {
+    --bg-primary:    15 23 42;
+    --bg-secondary:  15 23 42;
+    --bg-tertiary:   30 41 59;
+    --border:        51 65 85;
+    --border-subtle: 30 41 59;
+    --text-primary:  241 245 249;
+    --text-secondary:148 163 184;
+    --text-muted:    100 116 139;
+    --card-bg:       22 33 52;
+    --card-shadow:   0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+    --input-bg:      30 41 59;
+    --sidebar-bg:    15 23 42;
+    --header-bg:     15 23 42;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--bg-secondary));
+    color: rgb(var(--text-primary));
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+}
+
+/* ─── Component Layer ───────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Card */
+  .card {
+    background-color: rgb(var(--card-bg));
+    border-radius: 0.75rem;
+    border: 1px solid rgb(var(--border));
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-header {
+    @apply px-4 py-3 flex items-center justify-between;
+    border-bottom: 1px solid rgb(var(--border-subtle));
+  }
+
+  .card-body {
+    @apply p-4;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg
+           hover:bg-brand-700 active:bg-brand-800 transition-colors
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border
+           transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+    background-color: rgb(var(--card-bg));
+    color: rgb(var(--text-secondary));
+    border-color: rgb(var(--border));
+  }
+  .btn-secondary:hover {
+    background-color: rgb(var(--bg-tertiary));
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-danger-600 text-white text-sm font-medium rounded-lg
+           hover:bg-danger-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium border;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply card p-4 flex flex-col gap-1;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full px-3 py-2 text-sm rounded-lg border
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition-colors;
+    background-color: rgb(var(--input-bg));
+    color: rgb(var(--text-primary));
+    border-color: rgb(var(--border));
+  }
+  .input::placeholder {
+    color: rgb(var(--text-muted));
+  }
+
+  /* Select inherits input styles */
+  select.input {
+    background-color: rgb(var(--input-bg));
+    color: rgb(var(--text-primary));
+  }
+
+  .label {
+    @apply block text-sm font-medium mb-1;
+    color: rgb(var(--text-secondary));
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar       { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: rgb(var(--bg-tertiary)); border-radius: 9999px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 9999px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgb(var(--text-muted)); }
+
+  /* Live dot */
+  .live-dot {
+    @apply relative inline-flex h-2.5 w-2.5;
+  }
+  .live-dot::before {
+    content: "";
+    @apply absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-75 animate-ping;
+  }
+  .live-dot::after {
+    content: "";
+    @apply relative inline-flex rounded-full h-2.5 w-2.5 bg-success-500;
+  }
+
+  /* Table rows */
+  .table-row-hover {
+    @apply transition-colors;
+  }
+  .table-row-hover:hover {
+    background-color: rgb(var(--bg-tertiary));
+  }
+}
+
+/* ─── Recharts dark mode overrides ─────────────────────────────────────────── */
+.dark .recharts-cartesian-grid-horizontal line,
+.dark .recharts-cartesian-grid-vertical line {
+  stroke: rgb(51 65 85 / 0.6);
+}
+
+.dark .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: rgb(22 33 52) !important;
+  border-color: rgb(51 65 85) !important;
+  color: rgb(241 245 249) !important;
+}
+
+.recharts-default-tooltip {
+  @apply !rounded-lg !shadow-lg !text-sm;
+}
+
+/* ─── Animations ────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .animate-fade-in  { animation: fadeIn  0.3s ease-in-out; }
+  .animate-slide-up { animation: slideUp 0.3s ease-out; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}

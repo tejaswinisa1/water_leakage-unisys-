@@ -1,0 +1,51 @@
+# Environment variables — never commit real secrets
+.env
+.env.dev
+.env.local
+.env.*.local
+backend/.env
+frontend/.env.local
+!.env.example
+!.env.local.example
+
+# Node
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# ML model artifacts (large binary files — commit selectively)
+ml/models/*.pkl
+ml/models/*.joblib
+ml/models/*.h5
+ml/models/*.pt
+ml/models/*.onnx
+ml/data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Docker
+.dockerignore
