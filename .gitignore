@@ -10,29 +10,13 @@ frontend/.env.local
 
 # Node
 node_modules/
-dist/
-.next/
 *.tsbuildinfo
 
 # Python
-__pycache__/
-*.py[cod]
-*.pyo
 .venv/
 venv/
 env/
 *.egg-info/
-dist/
-build/
-.pytest_cache/
-
-# ML model artifacts (large binary files — commit selectively)
-ml/models/*.pkl
-ml/models/*.joblib
-ml/models/*.h5
-ml/models/*.pt
-ml/models/*.onnx
-ml/data/
 
 # OS
 .DS_Store
@@ -44,8 +28,8 @@ Thumbs.db
 *.swo
 
 # Logs
-*.log
-logs/
+# *.log
+# logs/
 
 # Docker
 .dockerignore
